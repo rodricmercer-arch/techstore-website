@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Nuestro Equipo</title>
+    <!-- Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Hojas de estilo integradas -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/nosotros.css">
+</head>
+
+<body>
+
+    <!-- ===== BARRA DE NAVEGACIÓN ===== -->
+    <header>
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+                    <a href="nosotros.html" class="item-menu activo">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="login.html" class="item-menu item-admin" title="Acceso Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PORTADA - CARRUSEL DE IMÁGENES -->
+    <section class="portada">
+        <div class="contenedor-portada">
+            <!-- Carrusel -->
+            <div class="carrusel-portada">
+                <div class="slides" id="slides">
+                    <img src="assets/img/portada1.png" alt="Portada 1" class="slide">
+                    <img src="assets/img/portada2.png" alt="Portada 2" class="slide">
+                    <img src="assets/img/portada3.png" alt="Portada 3" class="slide">
+                </div>
+                <!-- Flechas -->
+                <button class="flecha flecha-izquierda" id="btn-prev">‹</button>
+                <button class="flecha flecha-derecha" id="btn-next">›</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="contenido-nosotros">
+        <!-- Título de la sección -->
+        <section class="encabezado-seccion">
+            <h1>CONOCE A NUESTRO EQUIPO</h1>
+            <p>Estructura organizacional, perfiles profesionales y matriz de asignación de responsabilidades.</p>
+        </section>
+
+        <!-- MISIÓN Y VISIÓN -->
+        <section class="seccion-mv">
+            <div class="tarjeta-mv">
+                <div class="icono-mv"><i class="fa-solid fa-rocket"></i></i></div>
+                <h2>Nuestra Misión</h2>
+                <p>Brindar una plataforma web clara e intuitiva que facilite la búsqueda, exploración y comprensión de
+                    productos de hardware mediante una organización visual accesible y herramientas dinámicas de
+                    navegación.</p>
+            </div>
+            <div class="tarjeta-mv">
+                <div class="icono-mv"><i class="fa-regular fa-eye"></i></div>
+                <h2>Nuestra Visión</h2>
+                <p>Convertirse en una plataforma de referencia en la visualización de hardware, destacando por su
+                    claridad, facilidad de uso y experiencia interactiva para todo tipo de usuarios.</p>
+            </div>
+        </section>
+
+        <!-- OBJETIVOS -->
+        <section class="seccion-objetivos">
+
+            <h2>Nuestros Objetivos</h2>
+
+            <details class="objetivo-principal">
+
+                <summary>
+                    <i class="fa-solid fa-flag-checkered"></i>
+                    Objetivo Principal
+                </summary>
+
+                <p>
+                    Desarrollar una interfaz digital intuitiva para la comercialización de hardware que simplifique la
+                    toma de decisiones del usuario, transformando las especificaciones técnicas complejas en información
+                    visual y funcionalmente comprensible.
+                </p>
+
+            </details>
+
+            <details class="objetivos-especificos">
+
+                <summary>
+                    <i class="fa-solid fa-crosshairs"></i>
+                    Objetivos Específicos
+                </summary>
+
+                <ul>
+                    <li><strong>1.</strong> Implementar un sistema de organización visual que priorice los beneficios de
+                        uso real (rendimiento, compatibilidad, propósito) sobre la saturación de datos numéricos crudos.
+                    </li>
+
+                    <li><strong>2.</strong> Diseñar un sistema de filtrado lógico basado en el perfil del usuario
+                        (profesional o entusiasta) para reducir la fatiga informativa y el tiempo de selección de
+                        productos.</li>
+
+                    <li><strong>3.</strong> Establecer un estándar de comunicación honesta que elimine las barreras del
+                        lenguaje técnico especializado, construyendo un vínculo de confianza entre la plataforma y el
+                        consumidor final.</li>
+                </ul>
+
+            </details>
+
+        </section>
+
+        <!-- ===== SECCIÓN 1: ORGANIGRAMA JERÁRQUICO ===== -->
+        <section class="seccion-organigrama">
+            <h2 class="subtitulo-bloque"><i class="fa-solid fa-sitemap"></i> Organigrama del Proyecto</h2>
+            <div class="arbol-organigrama">
+                <div class="nodo-nivel principal">
+                    <div class="tarjeta-nodo lider">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <h3>Cesar Ivan Canicani Santos</h3>
+                        <p>Coordinador y Desarrollador Frontend</p>
+                    </div>
+                </div>
+                <div class="linea-conectora"></div>
+                <div class="nodos-subordinados">
+                    <div class="tarjeta-nodo">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>Anthony Luis Ramirez León</h3>
+                        <p>Desarrollador Frontend</p>
+                    </div>
+                    <div class="tarjeta-nodo">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>Alessandro Huaracc Ausejo</h3>
+                        <p>Desarrollador Frontend</p>
+                    </div>
+                    <div class="tarjeta-nodo">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>Marco David Palomino Milla</h3>
+                        <p>Desarrollador Frontend</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 2: TARJETAS DE INTEGRANTES ===== -->
+        <section class="seccion-integrantes">
+            <h2 class="subtitulo-bloque"><i class="fa-solid fa-id-card"></i> Perfiles del Equipo</h2>
+            <div class="cuadrilla-tarjetas">
+                <!-- Tarjeta 1: Cesar -->
+                <div class="tarjeta-miembro" onclick="abrirModalMiembro(0)">
+                    <div class="avatar-contenedor">
+                        <img src="assets/img/fotos/foto_cesar.jpeg">
+                    </div>
+                    <h3>Cesar Ivan Canicani</h3>
+                    <span>Lógica/Coordinación</span>
+                    <button class="btn-perfil"><i class="fa-solid fa-eye"></i> Ver Perfil / CV</button>
+                </div>
+                <!-- Tarjeta 2: Anthony -->
+                <div class="tarjeta-miembro" onclick="abrirModalMiembro(1)">
+                    <div class="avatar-contenedor">
+                        <img src="assets/img/fotos/foto_anthony.png">
+                    </div>
+                    <h3>Anthony Luis Ramirez</h3>
+                    <span>Desarrollador Frontend</span>
+                    <button class="btn-perfil"><i class="fa-solid fa-eye"></i> Ver Perfil / CV</button>
+                </div>
+                <!-- Tarjeta 3: Alessandro -->
+                <div class="tarjeta-miembro" onclick="abrirModalMiembro(2)">
+                    <div class="avatar-contenedor">
+                        <img src="assets/img/fotos/foto_alesandro.jpeg">
+                    </div>
+                    <h3>Alessandro Huaracc</h3>
+                    <span>Desarrollador Frontend</span>
+                    <button class="btn-perfil"><i class="fa-solid fa-eye"></i> Ver Perfil / CV</button>
+                </div>
+                <!-- Tarjeta 4: Marco -->
+                <div class="tarjeta-miembro" onclick="abrirModalMiembro(3)">
+                    <div class="avatar-contenedor">
+                        <img src="assets/img/fotos/foto_marco.jpeg">
+                    </div>
+                    <h3>Marco David Palomino</h3>
+                    <span>Desarrollador Frontend</span>
+                    <button class="btn-perfil"><i class="fa-solid fa-eye"></i> Ver Perfil / CV</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN 3: MATRIZ RACI OFICIAL ===== -->
+        <section class="seccion-raci">
+            <h2 class="subtitulo-bloque"><i class="fa-solid fa-table"></i> Matriz de Asignación de Responsabilidades
+                (RACI)</h2>
+
+            <!-- Contenedor de la Tabla -->
+            <div class="tabla-contenedor">
+                <table class="tabla-raci">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="th-titulo-tareas" style="width: 40%;">TAREAS</th>
+                            <th colspan="4" class="th-titulo-roles">ROLES</th>
+                        </tr>
+                        <tr>
+                            <th class="th-rol">Cesar (Coordinador)</th>
+                            <th class="th-rol">Anthony</th>
+                            <th class="th-rol">Alessandro</th>
+                            <th class="th-rol">Marco</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- FASE 1 -->
+                        <tr class="fila-fase">
+                            <td colspan="5">SPRINT 1: Página de Inicio e Integración Básica</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Estructura de los 3 productos principales</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Encabezado y Slider de Inicio</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-i">I</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Info de Empresa y Video Promocional</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-i">I</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Desarrollo del Footer</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-r">R</td>
+                        </tr>
+
+                        <!-- FASE 2 -->
+                        <tr class="fila-fase">
+                            <td colspan="5">SPRINT 2: Catálogo, Detalles y Carrito</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Lógica JS Detalles y BD Local (30 Productos)</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-i">I</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Vista de Catálogo, Filtros Dinámicos y Buscador</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Maquetación de la Página de Servicios</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-i">I</td>
+                        </tr>
+                        <tr>
+                            <td class="tarea-nombre">Desarrollo de la Lógica del Carrito de Compras</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                        </tr>
+
+                        <!-- FASE 3 -->
+                        <tr class="fila-fase">
+                            <td colspan="5">SPRINT 3: Página Nosotros y Consolidación</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Misión y Visión</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Objetivos</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Organigrama del Proyecto</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Perfiles del Equipo y CV</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Matriz de Asignación de Responsabilidades (RACI)</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+
+                        <!-- FASE 4 -->
+                        <tr class="fila-fase">
+                            <td colspan="5">SPRINT 4: Contacto, Panel Admin y Cierre del Proyecto</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Formulario de Contacto y Opiniones de Clientes</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-i">I</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Mapa de Ubicación (Google Maps - Sede UTP)</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-i">I</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Sistema de Login y Autenticación de Administrador</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">CRUD de Productos (Panel Administrador)</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-r">R</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Reportes y Gráficos Estadísticos (Chart.js)</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-r">R</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-c">C</td>
+                        </tr>
+
+                        <tr>
+                            <td class="tarea-nombre">Ofertas Fiestas Patrias y Descuentos del Carrito</td>
+                            <td class="celda-raci raci-a">A</td>
+                            <td class="celda-raci raci-i">I</td>
+                            <td class="celda-raci raci-c">C</td>
+                            <td class="celda-raci raci-r">R</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="leyenda-raci-container">
+                <table class="tabla-leyenda">
+                    <tr>
+                        <td class="leyenda-titulo">Leyenda:</td>
+                        <td class="celda-raci raci-r leyenda-box">R</td>
+                        <td>Responsable</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="celda-raci raci-a leyenda-box">A</td>
+                        <td>Aprobador</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="celda-raci raci-c leyenda-box">C</td>
+                        <td>Consultado</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="celda-raci raci-i leyenda-box">I</td>
+                        <td>Informado</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== VENTANA MODAL FLOTANTE (PERFILES/CV) ===== -->
+    <div id="modal-miembro-overlay" class="modal-nosotros-overlay">
+        <div class="caja-modal-nosotros">
+            <button class="btn-cerrar-modal" onclick="cerrarModalMiembro()">&times;</button>
+            <div class="modal-nosotros-cuerpo">
+                <div class="modal-header-perfil">
+                    <img id="modal-foto" class="avatar-modal" src="" alt="Foto integrante">
+                    <h2 id="modal-nombre">Nombre Integrante</h2>
+                    <p id="modal-rol">Rol en el Proyecto</p>
+                </div>
+                <div class="modal-detalles-contenido">
+                    <h4><i class="fa-solid fa-star"></i> Resumen de Habilidades:</h4>
+                    <p id="modal-descripcion">Descripción corta del estudiante.</p>
+
+                    <h4><i class="fa-solid fa-circle-check"></i> Principales Aportes:</h4>
+                    <ul id="modal-aportes">
+                        <!-- Se llena con JS -->
+                    </ul>
+                </div>
+                <!-- Nuevo botón para abrir el PDF directamente -->
+                <div class="modal-nosotros-pie">
+                    <a id="modal-enlace-pdf" href="#" target="_blank" class="btn-abrir-pdf">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Currículum Vitae (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!------ PIE DE PAGINA ------>
+    <footer class="footer">
+        <div class="footer-top">
+
+            <!-- Logo -->
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="#">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora
+                            Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+    <!------ FIN PIE DE PAGINA ------>
+
+    <!-- Script de Lógica Interactiva -->
+    <script src="js/nosotros.js"></script>
+    <script>
+        // Actualizar el contador del carrito en el navbar
+        document.addEventListener('DOMContentLoaded', function () {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            let cantidad_total = 0;
+            for (let i = 0; i < carrito.length; i++) {
+                cantidad_total += carrito[i].cantidad;
+            }
+            const contadorNav = document.getElementById("contador-nav");
+            if (contadorNav) {
+                contadorNav.textContent = cantidad_total;
+            }
+        });
+    </script>
+</body>
+
+</html>

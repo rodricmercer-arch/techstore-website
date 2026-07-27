@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Acceso Administrador</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <header>
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+                    <a href="nosotros.html" class="item-menu">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+                    <a href="login.html" class="item-menu item-admin activo" title="Acceso Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="login-main">
+        <div class="login-caja">
+            <div class="login-icono">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h1>Acceso Administrador</h1>
+            <p class="login-subtitulo">Ingresa tus credenciales para gestionar TechStore</p>
+
+            <form id="form-login" novalidate>
+                <div class="campo">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="admin" autocomplete="username" required>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <div class="campo-password">
+                        <input type="password" id="contrasena" name="contrasena" placeholder="••••••••" autocomplete="current-password" required>
+                        <button type="button" id="toggle-password" aria-label="Mostrar contraseña">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="error-login" class="error-login"></p>
+
+                <button type="submit" class="btn-login">
+                    Iniciar sesión &nbsp;<i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <a href="index.html" class="volver-inicio">
+                <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">
+
+            <!-- Logo -->
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="nosotros.html">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora
+                            Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="js/script_carrito.js"></script>
+    <script src="js/script_login.js"></script>
+</body>
+
+</html>

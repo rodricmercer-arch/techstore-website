@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHSTORE - Nuestros Servicios</title>
+    <link rel="stylesheet" href="css/servicio.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+                <a href="#" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+                    <a href="nosotros.html" class="item-menu">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="login.html" class="item-menu item-admin" title="Acceso Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="section-title">
+            <h1>Nuestros Servicios</h1>
+            <p>Servicios Especializados</p>
+        </div>
+
+        <div class="service-container">
+
+            <!-- Servicio 1 -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/img/mantenimiento.jpg" alt="Mantenimiento">
+                </div>
+                <div class="service-info">
+                    <h2>Mantenimiento Completo</h2>
+                    <p class="code">Código: PC-MNT-001</p>
+                    <ul class="features">
+                        <li>Diagnóstico Completo de Hardware</li>
+                        <li>Limpieza Física y Cambio de Pasta Térmica</li>
+                        <li>Optimización de Sistema Operativo</li>
+                        <li>Actualización de Bios y Drivers</li>
+                    </ul>
+                    <button class="btn-solicitar" onclick="abrirModal('Mantenimiento Completo')">Solicitar Servicio</button>
+                </div>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="service-card reverse">
+                <div class="service-image">
+                    <img src="assets/img/armado.jpg" alt="Armado de PC">
+                </div>
+                <div class="service-info">
+                    <h2>Armado de PC</h2>
+                    <p class="code">Código: PC-ASM-002</p>
+                    <ul class="features">
+                        <li>Asesoría en Selección de Componentes</li>
+                        <li>Ensamblaje Profesional y Cable Management</li>
+                        <li>Instalación de Sistema y Drivers</li>
+                        <li>Pruebas de Estrés (Benchmark)</li>
+                    </ul>
+                    <button class="btn-solicitar" onclick="abrirModal('Armado de PC')">Solicitar Servicio</button>
+                </div>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/img/seguridad.jpg" alt="Seguridad Digital">
+                </div>
+                <div class="service-info">
+                    <h2>Seguridad Digital</h2>
+                    <p class="code">Código: PC-SEC-003</p>
+                    <ul class="features">
+                        <li>Eliminación Avanzada de Malware/Virus</li>
+                        <li>Configuración de Firewalls y VPN</li>
+                        <li>Protección de Datos y Encriptación</li>
+                        <li>Respaldo de Información Crítica</li>
+                    </ul>
+                    <button class="btn-solicitar" onclick="abrirModal('Seguridad Digital')">Solicitar Servicio</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-box">
+
+            <!-- Formulario -->
+            <div id="form-section">
+                <h2>¡Gracias por solicitar!</h2>
+                <p>Déjanos tu número y te llamamos.<span id="nombre-servicio" style="display:none;"></span></p>
+                <input type="tel" id="telefono" placeholder="Ej: 987 654 321" maxlength="15">
+                <span class="input-nota">📞 Te contactaremos pronto</span>
+                <div class="modal-btns">
+                    <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                    <button class="btn-confirmar" onclick="confirmarSolicitud()">Confirmar</button>
+                </div>
+            </div>
+
+            <!-- Mensaje de éxito -->
+            <div id="success-section" style="display:none;">
+                <h2>¡Listo! 🎉</h2>
+                <p>Te llamaremos pronto.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="#">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="10 8 16 12 10 16 10 8"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="servicios.js"></script>
+</body>
+</html>

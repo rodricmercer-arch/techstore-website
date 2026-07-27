@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Contacto</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/contacto.css">
+</head>
+
+<body>
+    <header>
+        <!-------- Barra Navegación --------->
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+
+                <!-- Menú -->
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+
+                    <a href="nosotros.html" class="item-menu">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+
+                    <a href="contacto.html" class="item-menu activo">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="login.html" class="item-menu item-admin" title="Acceso Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+                <!-- Fin Menú -->
+
+            </div>
+        </nav>
+        <!-- Fin Barra Navegación -->
+    </header>
+
+    <!-- ====== ENCABEZADO DE PÁGINA ====== -->
+    <section class="contacto-hero">
+        <div class="contenedor">
+            <h1>Hablemos</h1>
+            <p>Escríbenos, cuéntanos tu experiencia o visítanos en nuestra tienda.</p>
+        </div>
+    </section>
+
+    <main class="pagina-contacto">
+
+        <!-- ====== FORMULARIO + INFO ====== -->
+        <section class="bloque-formulario" id="formulario">
+            <div class="formulario-col">
+                <h2 class="titulo-seccion">Envíanos un mensaje</h2>
+                <form id="form-contacto" class="form-contacto" novalidate>
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Ana Torres" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono (opcional)</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+51 9XX XXX XXX">
+                    </div>
+
+                    <div class="campo">
+                        <label for="asunto">Asunto</label>
+                        <select id="asunto" name="asunto" required>
+                            <option value="" disabled selected>Selecciona un motivo</option>
+                            <option value="consulta">Consulta general</option>
+                            <option value="soporte">Soporte técnico</option>
+                            <option value="ventas">Ventas / cotización</option>
+                            <option value="reclamo">Reclamo o incidencia</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos en qué te podemos ayudar..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-enviar">
+                        Enviar mensaje &nbsp;<i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                    <p id="mensaje-envio" class="mensaje-envio"></p>
+                </form>
+            </div>
+
+            <div class="info-col">
+                <h2 class="titulo-seccion">Información de contacto</h2>
+
+                <div class="tarjeta-info">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Sede principal</h4>
+                        <p>Universidad Tecnológica del Perú — Sede Lima Sur<br>Av. San Martín, Villa El Salvador, Lima, Perú</p>
+                    </div>
+                </div>
+
+                <div class="tarjeta-info">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Correo</h4>
+                        <p><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></p>
+                    </div>
+                </div>
+
+                <div class="tarjeta-info">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Teléfono</h4>
+                        <p><a href="tel:+51987654321">+51 987 654 321</a></p>
+                    </div>
+                </div>
+
+                <div class="tarjeta-info">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Horario de atención</h4>
+                        <p>Lunes a sábado: 9:00 am – 8:00 pm</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ====== FIN FORMULARIO + INFO ====== -->
+
+        <!-- ====== MAPA GOOGLE MAPS ====== -->
+        <section class="bloque-mapa">
+            <h2 class="titulo-seccion">Nuestra sucursal</h2>
+            <p class="subtitulo-mapa">Universidad Tecnológica del Perú, Sede Lima Sur</p>
+            <div class="mapa-wrapper">
+                <iframe
+                    src="https://www.google.com/maps?q=Universidad%20Tecnol%C3%B3gica%20del%20Per%C3%BA%20Sede%20Lima%20Sur&output=embed"
+                    width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="Mapa UTP Sede Lima Sur">
+                </iframe>
+            </div>
+        </section>
+        <!-- ====== FIN MAPA ====== -->
+
+        <!-- ====== OPINIONES DE CLIENTES ====== -->
+        <section class="bloque-opiniones">
+            <div class="opiniones-encabezado">
+                <div>
+                    <h2 class="titulo-seccion">Opiniones de nuestros clientes</h2>
+                    <p class="subtitulo-mapa">Esto dicen quienes ya compraron con nosotros</p>
+                </div>
+                <button class="btn-dejar-opinion" id="btn-abrir-opinion">
+                    <i class="fa-solid fa-star"></i> Dejar mi opinión
+                </button>
+            </div>
+
+            <div class="resumen-calificacion">
+                <span class="promedio" id="promedio-valor">4.6</span>
+                <div>
+                    <div class="estrellas-resumen" id="estrellas-resumen"></div>
+                    <p id="total-opiniones">Basado en 0 opiniones</p>
+                </div>
+            </div>
+
+            <div class="lista-opiniones" id="lista-opiniones">
+                <!-- Se llena dinámicamente vía JS -->
+            </div>
+        </section>
+        <!-- ====== FIN OPINIONES ====== -->
+    </main>
+
+    <!-- ====== MODAL: DEJAR OPINIÓN ====== -->
+    <div class="modal-overlay" id="modal-opinion">
+        <div class="modal-caja">
+            <button class="modal-cerrar" id="cerrar-modal-opinion">&times;</button>
+            <h3>Cuéntanos tu experiencia</h3>
+
+            <form id="form-opinion">
+                <div class="campo">
+                    <label for="opinion-nombre">Tu nombre</label>
+                    <input type="text" id="opinion-nombre" placeholder="Ej: Luis Ramírez" required>
+                </div>
+
+                <div class="campo">
+                    <label>Tu calificación</label>
+                    <div class="selector-estrellas" id="selector-estrellas">
+                        <i class="fa-regular fa-star" data-valor="1"></i>
+                        <i class="fa-regular fa-star" data-valor="2"></i>
+                        <i class="fa-regular fa-star" data-valor="3"></i>
+                        <i class="fa-regular fa-star" data-valor="4"></i>
+                        <i class="fa-regular fa-star" data-valor="5"></i>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="opinion-texto">Tu reseña</label>
+                    <textarea id="opinion-texto" rows="4" placeholder="¿Qué te pareció tu compra o el servicio?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">Publicar opinión</button>
+            </form>
+        </div>
+    </div>
+    <!-- ====== FIN MODAL ====== -->
+
+    <!-- ====== PIE DE PAGINA ====== -->
+    <footer class="footer">
+        <div class="footer-top">
+
+            <!-- Logo -->
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="nosotros.html">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora
+                            Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+    <!-- FIN PIE DE PAGINA -->
+
+    <script src="js/script_carrito.js"></script>
+    <script src="js/script_contacto.js"></script>
+</body>
+
+</html>

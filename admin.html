@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Panel Administrador</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <button class="btn-cerrar-sesion" id="btn-cerrar-sesion">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Cerrar sesión</span>
+    </button>
+
+    <header>
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+                    <a href="nosotros.html" class="item-menu">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+                    <a href="admin.html" class="item-menu item-admin activo" title="Panel Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="admin-hero">
+        <div class="contenedor">
+            <h1>Panel de Administración</h1>
+            <p>Gestiona el catálogo de productos de TechStore Perú</p>
+        </div>
+    </section>
+
+    <main class="admin-contenido">
+
+        <!-- ====== SELECTOR DE SECCIONES ====== -->
+        <div class="admin-secciones">
+            <button class="admin-tab-btn activo" data-panel="panel-agregar">
+                <i class="fa-solid fa-circle-plus"></i>
+                Agregar producto
+            </button>
+            <button class="admin-tab-btn" data-panel="panel-gestionar">
+                <i class="fa-solid fa-list-check"></i>
+                Gestionar productos
+            </button>
+            <button class="admin-tab-btn" data-panel="panel-reportes">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reportes
+            </button>
+        </div>
+
+        <!-- ====== PANEL 1: AGREGAR PRODUCTO ====== -->
+        <div class="admin-panel activo" id="panel-agregar">
+            <h2><i class="fa-solid fa-circle-plus"></i> Agregar nuevo producto</h2>
+
+            <form id="form-agregar-producto" class="form-producto">
+                <div class="campo">
+                    <label for="ap-id">Código / ID del producto</label>
+                    <div class="campo-id-grupo">
+                        <input type="text" id="ap-id" placeholder="Ej: GPU-9001" required autocomplete="off">
+                        <button type="button" id="btn-generar-id" title="Generar código único automáticamente">
+                            <i class="fa-solid fa-shuffle"></i> Generar
+                        </button>
+                    </div>
+                    <p id="ap-id-error" class="error-campo-id"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="ap-nombre">Nombre</label>
+                    <input type="text" id="ap-nombre" placeholder="Ej: NVIDIA GeForce RTX 6090" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ap-marca">Marca</label>
+                    <input type="text" id="ap-marca" placeholder="Ej: NVIDIA" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ap-pais">País de origen</label>
+                    <input type="text" id="ap-pais" placeholder="Ej: USA">
+                </div>
+
+                <div class="campo">
+                    <label for="ap-componente">Categoría / Componente</label>
+                    <select id="ap-componente" required>
+                        <option value="tarjeta gráfica">Tarjeta gráfica</option>
+                        <option value="procesador">Procesador</option>
+                        <option value="memoria ram">Memoria RAM</option>
+                        <option value="almacenamiento">Almacenamiento</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="ap-uso">Uso</label>
+                    <select id="ap-uso" required>
+                        <option value="gaming">Gaming</option>
+                        <option value="profesional">Profesional</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-full">
+                    <label>Especificaciones técnicas</label>
+                    <p class="ayuda-campo">
+                        Estos campos cambian según la categoría que elijas arriba. Todos son opcionales,
+                        pero se recomienda llenarlos para que el producto se vea completo en su página de detalle.
+                    </p>
+                    <div id="ap-especificaciones-dinamicas" class="grid-especificaciones-admin">
+                        <!-- Se llena dinámicamente vía JS según la categoría seleccionada -->
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="ap-precio">Precio (S/)</label>
+                    <input type="number" id="ap-precio" min="1" step="1" placeholder="Ej: 2500" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ap-garantia">Garantía</label>
+                    <input type="text" id="ap-garantia" placeholder="Ej: 2 años">
+                </div>
+
+                <div class="campo campo-full">
+                    <label for="ap-imagen">Link o ruta de la imagen (opcional)</label>
+                    <input type="text" id="ap-imagen" placeholder="Ej: https://ejemplo.com/imagen.png">
+                    <p class="ayuda-campo">
+                        Puedes pegar un <strong>link directo a una imagen de internet</strong> (que termine en .png, .jpg o .webp),
+                        o el nombre de un archivo ya subido al proyecto, como <code>assets/img/GPU-imagen/1.png</code>.
+                        Si lo dejas vacío, se usará el logo de TechStore como imagen por defecto.
+                    </p>
+                    <img id="ap-imagen-preview" class="preview-imagen-admin" alt="Vista previa" style="display:none;">
+                </div>
+
+                <div class="campo campo-full">
+                    <label for="ap-descripcion">Descripción</label>
+                    <textarea id="ap-descripcion" rows="3" placeholder="Breve descripción del producto"></textarea>
+                </div>
+
+                <button type="submit" class="btn-guardar-producto">
+                    Guardar producto <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+
+                <p class="confirmacion-admin" id="confirmacion-agregar"></p>
+            </form>
+        </div>
+
+        <!-- ====== PANEL 2: GESTIONAR PRODUCTOS ====== -->
+        <div class="admin-panel" id="panel-gestionar">
+            <h2><i class="fa-solid fa-list-check"></i> Gestionar productos</h2>
+
+            <div class="gestionar-buscador">
+                <input type="text" id="buscador-admin" placeholder="Buscar por nombre, código o marca...">
+            </div>
+
+            <div class="tabla-productos-wrapper">
+                <table class="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-productos-body">
+                        <!-- Se llena dinámicamente vía JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ====== PANEL 3: REPORTES (REDIRECCIÓN) ====== -->
+        <div class="admin-panel" id="panel-reportes">
+            <div class="reportes-redireccion">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h2>Reportes y estadísticas</h2>
+                <p>Accede a la sección exclusiva de reportes para ver el gráfico de productos más rentables y la distribución de ventas por categoría.</p>
+                <a href="reportes.html" class="btn-ir-reportes">
+                    Ir a Reportes <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ====== MODAL: EDITAR PRODUCTO ====== -->
+    <div class="modal-editar-overlay" id="modal-editar">
+        <div class="modal-editar-caja">
+            <button class="modal-cerrar-editar" id="cerrar-modal-editar">&times;</button>
+            <h3>Editar producto</h3>
+
+            <form id="form-editar-producto" class="form-producto">
+                <input type="hidden" id="ed-id">
+
+                <div class="campo campo-full">
+                    <label for="ed-nombre">Nombre</label>
+                    <input type="text" id="ed-nombre" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ed-marca">Marca</label>
+                    <input type="text" id="ed-marca" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ed-precio">Precio (S/)</label>
+                    <input type="number" id="ed-precio" min="1" step="1" required>
+                </div>
+
+                <button type="submit" class="btn-guardar-producto">
+                    Guardar cambios <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-top">
+
+            <!-- Logo -->
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="nosotros.html">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora
+                            Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="js/productos_datos.js"></script>
+    <script src="js/script_admin_sync.js"></script>
+    <script src="js/script_carrito.js"></script>
+    <script src="js/script_admin_panel.js"></script>
+</body>
+
+</html>

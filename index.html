@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+
+<body>
+    <header>
+        <!-------- Barra Navegación --------->
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+
+                <!-- Logo -->
+                <a href="#" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+
+                <!-- Menú -->
+                <div class="menu">
+                    <a href="#" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+
+                    <a href="nosotros.html" class="item-menu activo">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="login.html" class="item-menu item-admin" title="Acceso Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+                <!-- Fin Menú -->
+
+            </div>
+        </nav>
+        <!-- Fin Barra Navegación -->
+    </header>
+    <!-- PORTADA - CARRUSEL DE IMÁGENES -->
+    <section class="portada">
+        <div class="contenedor-portada">
+
+            <!-- Carrusel -->
+            <div class="carrusel-portada">
+                <div class="slides" id="slides">
+                    <img src="assets/img/portada1.png" alt="Portada 1" class="slide">
+                    <img src="assets/img/portada2.png" alt="Portada 2" class="slide">
+                    <img src="assets/img/portada3.png" alt="Portada 3" class="slide">
+                </div>
+
+                <!-- Flechas -->
+                <button class="flecha flecha-izquierda" id="btn-prev">‹</button>
+                <button class="flecha flecha-derecha" id="btn-next">›</button>
+            </div>
+
+        </div>
+    </section>
+    <!-- FIN PORTADA - CARRUSEL DE IMÁGENES -->
+
+    <!------ INFORMAACIÓN EMPRESA ------>
+
+    <section class="hero contenedor">
+        <div class="hero-texto">
+            <h1 class="hero-titulo">EL PODER EN <br><span class="hero-resaltado">TUS MANOS</span></h1>
+            <p class="hero-descripcion">Desde 2011, TechStore es tu aliado estratégico en hardware de alto rendimiento
+                en Lima.</p>
+        </div>
+        <img src="assets/img/hero.png" alt="Hardware Tech" class="hero-img">
+    </section>
+
+    <section class="quienes-somos" id="quienes-somos">
+        <div class="contenedor quienes-grid">
+            <img src="assets/img/cat_monitores.png" alt="TechStore Perú" class="quienes-img">
+            <div class="quienes-texto">
+                <h2 class="hero-resaltado-titulo">TECHSTORE PERÚ</h2>
+                <p>Iniciamos en <strong>junio de 2011</strong> dedicados a la comercialización de equipos de cómputo de
+                    vanguardia en el mercado peruano.</p>
+                <div class="compromiso">
+                    <p><strong>SOLUCIÓN INTEGRAL:</strong> Expertos en ensamblaje y soporte postventa de alta gama.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!------ FIN INFORMACIÓN EMPRESA------>
+
+    <!------ PRODUCTOS ------>
+    <main class="container">
+        <h2 class="section-title">Productos Destacados</h2>
+
+        <section class="products-grid">
+            <article class="product-card">
+                <div class="badgee">Nuevo</div>
+                <img src="assets/img/imagenes/4070SUPER.png" alt="Tarjeta de Video">
+                <div class="product-info">
+                    <span class="category">Componentes</span>
+                    <h3>NVIDIA RTX 4070 Super</h3>
+                    <p class="product-description">Ideal para gaming competitivo y edición de video 4K.</p>
+                    <p class="price">S/ 2,850.00</p>
+                    <button class="btn-buy">Añadir al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="assets/img/imagenes/INTELI7.png" alt="Procesador">
+                <div class="product-info">
+                    <span class="category">Procesadores</span>
+                    <h3>Intel Core i7-14700K</h3>
+                    <p class="product-description">Procesador de alto rendimiento para tareas intensivas.</p>
+                    <p class="price">S/ 1,720.00</p>
+                    <button class="btn-buy">Añadir al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="badgee discount">-15%</div>
+                <img src="assets/img/imagenes/monitor.png" alt="Monitor Gaming">
+                <div class="product-info">
+                    <span class="category">Monitores</span>
+                    <h3>MSI Optix G24 Series</h3>
+                    <p class="product-description">Monitor gaming de 24" con tasa de refresco de 165Hz.</p>
+                    <p class="price">S/ 890.00</p>
+                    <button class="btn-buy">Añadir al carrito</button>
+                </div>
+            </article>
+        </section>
+    </main>
+    <!------ FIN PRODUCTOS ------>
+
+    <!------ Video Promocional ------>
+    <section class="seccion-video">
+        <div class="contenedor">
+            <div class="video-container">
+                <video controls muted loop playsinline class="video-item">
+                    <source src="assets/video/video web.mp4" type="video/mp4">
+                    Tu navegador no soporta videos.
+                </video>
+            </div>
+        </div>
+    </section>
+    <!------ Video Promocional ------>
+
+    <!------ PIE DE PAGINA ------>
+    <footer class="footer">
+        <div class="footer-top">
+
+            <!-- Logo -->
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="#">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora
+                            Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+    <!------ FIN PIE DE PAGINA ------>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

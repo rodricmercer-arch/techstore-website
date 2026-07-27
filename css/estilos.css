@@ -1,0 +1,641 @@
+/* ====================== Inicio ====================== */
+/* Barra de navegación */
+.barra-navegacion {
+  background-color: #1e2937;
+  color: #67e8f9;
+  padding: 3 px 0;
+  border-radius: 0 0 30px 30px;  
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor principal */
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo img {
+  height: 160px;
+  width: 300px;
+}
+
+/* Menú */
+.menu {
+  display: flex;
+  gap: 130px;
+}
+
+.item-menu {
+  color: #67e8f9;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.item-menu i {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.item-menu:hover {
+  color: white;
+}
+
+
+@media (max-width: 768px) {
+  .menu {
+    gap: 20px;
+  }
+  
+  .item-menu {
+    font-size: 12px;
+  }
+  
+  .item-menu i {
+    font-size: 20px;
+  }
+}
+/* ====================== Fin Inicio ====================== */
+
+
+/* ====================== PORTADA ====================== */
+.portada {
+  padding: 40px 0;
+  background-color: #f8fafc;
+}
+
+.contenedor-portada {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.carrusel-portada {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Flechas */
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 55px;
+  height: 55px;
+  font-size: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s;
+}
+
+.flecha:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.flecha-izquierda {
+  left: 25px;
+}
+
+.flecha-derecha {
+  right: 25px;
+}
+/* FIN FLECHAS */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .flecha {
+    width: 45px;
+    height: 45px;
+    font-size: 26px;
+  }
+  
+  .flecha-izquierda { left: 15px; }
+  .flecha-derecha { right: 15px; }
+}
+/* Fin Responsive */
+/* ====================== FIN PORTADA ====================== */
+
+/* ====================== PRODUCTOS ====================== */
+/* ============================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL
+   ============================================ */
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --text-dark: #333;
+    --text-muted: #666;
+    --bg-light: #f4f4f9;
+    --danger-color: #e74c3c;
+    --border-color: #ddd;
+}
+
+/* ============================================
+   2. DISEÑO DE PÁGINA (LAYOUT)
+   ============================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+.products-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   3. COMPONENTE: TARJETA DE PRODUCTO (CARD)
+   ============================================ */
+
+/* Contenedor Principal de la Card */
+.product-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    width: 300px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Estados de la Card (Hover) --- */
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Imagen del Producto */
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    padding: 20px;
+    background: #fff;
+}
+
+/* Cuerpo de información */
+.product-info {
+    padding: 20px;
+    text-align: center;
+}
+
+/* --- Elementos de Texto --- */
+.category {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin: 10px 0;
+    height: 45px;
+}
+
+.product-description {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    line-height: 1.4;
+    min-height: 40px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* ============================================
+   4. COMPONENTES PEQUEÑOS (UI ELEMENTS)
+   ============================================ */
+
+/* Etiquetas (Badges) */
+.badgee {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 5px;
+    z-index: 10;
+}
+
+.badgee.discount { 
+    background: var(--danger-color); 
+}
+
+/* Botón de Compra */
+.btn-buy {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+/* --- Estado del Botón (Hover) --- */
+.btn-buy:hover {
+    background: var(--primary-hover);
+}
+/* ====================== FIN PRODUCTOS ====================== */
+
+/* ====================== VIDEO ====================== */
+.seccion-video {
+    padding: 60px 0;
+    background-color: #0c141c;
+    display: flex;
+    justify-content: center;
+}
+
+.video-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(94, 212, 255, 0.2);
+    border: 1px solid rgba(94, 212, 255, 0.3);
+    line-height: 0;
+}
+
+.video-item {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .seccion-video {
+        padding: 40px 20px;
+    }
+    .video-container {
+        max-width: 100%;
+    }
+}
+
+/* ====================== VIDEO ====================== */
+
+
+
+/* ============================================
+   SECCIÓN: INFORMACIÓN DE EMPRESA (QUIÉNES SOMOS)
+   ============================================ */
+/* VARIABLES */
+:root {
+    --fondo: #0c141c;
+    --fondo-alt: #141c25;
+    --primario: #5ed4ff;
+    --texto: #a1a6ac;
+    --texto-dim: #bdc8d1;
+    --anim: 0.3s ease-in-out;
+}
+
+/* BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: radial-gradient(circle at top, #1a2634 0%, var(--fondo) 100%);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* NAVEGACIÓN */
+.cabecera {
+    background: rgba(12, 20, 28, 0.95);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--primario);
+    backdrop-filter: blur(10px);
+}
+
+.navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-img {
+    height: 80px;
+    transition: var(--anim);
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.menu-link {
+    color: var(--texto-dim);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.menu-link:hover { color: var(--primario); }
+
+/* SECCIONES FLEX (PC) */
+.hero, .quienes-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 100px 0;
+}
+
+.hero-texto, .quienes-texto { flex: 1.2; }
+
+/* TÍTULOS */
+.hero-titulo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-resaltado { color: var(--primario); }
+
+.hero-resaltado-titulo {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--primario);
+    font-size: 32px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* IMÁGENES */
+.hero-img, .quienes-img {
+    flex: 1;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    border: 2px solid rgba(94, 212, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.quienes-img {
+    filter: brightness(0.8);
+    border: 2px solid var(--primario);
+}
+
+/* COMPONENTES */
+.boton {
+    display: inline-block;
+    padding: 16px 36px;
+    background: var(--primario);
+    color: #000;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 4px;
+    transition: var(--anim);
+}
+
+.boton:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(94, 212, 255, 0.4);
+}
+
+.compromiso {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px dashed var(--primario);
+    border-radius: 10px;
+    background: rgba(94, 212, 255, 0.05);
+}
+
+/* RESPONSIVO (Móvil) - Ajustado para no romper nada */
+@media (max-width: 900px) {
+    /* Mantiene tu diseño de empresa pero ajusta espacios */
+    .hero, .quienes-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 40px 20px; /* Reducido un poco el padding */
+    }
+
+    .hero-titulo { 
+        font-size: 35px; /* Un poco más pequeño para que no desborde */
+    }
+
+    /* ARREGLO DEL MENÚ: */
+    .barra-navegacion .contenedor {
+        flex-direction: column; /* Pone el logo arriba y el menú abajo */
+        padding: 15px;
+    }
+
+    .logo img {
+        width: 180px; /* Reducimos el logo solo en móvil para que no ocupe todo */
+        height: auto;
+    }
+
+    .menu {
+        display: flex; /* Lo volvemos a mostrar */
+        flex-wrap: wrap; /* Si son muchos, que bajen a la siguiente línea */
+        justify-content: center;
+        gap: 15px; /* Espacio pequeño entre iconos */
+        margin-top: 10px;
+    }
+
+    .item-menu {
+        font-size: 11px; /* Texto pequeño para que quepa */
+    }
+
+    .item-menu i {
+        font-size: 18px; /* Iconos más discretos */
+    }
+}
+
+/* ============================================
+   FIN SECCIÓN INFORMACIÓN DE EMPRESA
+   ============================================ */
+
+/* ============================================
+   SECCIÓN: PIE DE PÁGINA (FOOTER)
+   ============================================ */
+
+.footer {
+    background-color: #f4f4f4;
+    color: #444;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    border-top: 1px solid #ddd;
+}
+
+/* <--- CONTENEDOR SUPERIOR (LAYOUT) ---> */
+.footer-top {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 50px 10%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* <--- COLUMNA: LOGO ---> */
+.footer-logo-col {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 4px;
+}
+
+.footer-logo {
+    width: 160px;
+    object-fit: contain;
+    background-color: #1a252f;
+    border-radius: 10px;
+    padding: 10px 16px;
+}
+
+/* <--- ESTILOS DE COLUMNAS Y TEXTO ---> */
+.footer-col h4 {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 12px;
+    margin-top: 28px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.footer-col h4:first-child {
+    margin-top: 0;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+/* --- Hover en Enlaces --- */
+.footer-col ul li a:hover {
+    color: #007bff;
+}
+
+/* <--- REDES SOCIALES ---> */
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.footer-social a {
+    color: #007bff;
+    transition: opacity 0.2s;
+}
+
+.footer-social a:hover {
+    opacity: 0.7;
+}
+
+/* <--- SECCIÓN LEGAL Y DIVISOR ---> */
+.footer-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 0 10%;
+}
+
+.footer-razonsocial {
+    padding: 18px 10%;
+    font-size: 13px;
+    color: #666;
+}
+
+/* <--- BARRA FINAL (COPYRIGHT) ---> */
+.footer-bottom {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: #aaa;
+    background-color: #ebebeb;
+}
+
+/* ============================================
+   FIN DEL PIE DE PÁGINA (FOOTER)
+   ============================================ */
+/* ====================== ICONO ADMIN EN NAV ====================== */
+.item-admin {
+  opacity: 0.55;
+  font-size: 12px;
+}
+.item-admin i {
+  font-size: 18px;
+}
+.item-admin:hover {
+  opacity: 1;
+}
+/* ====================== FIN ICONO ADMIN ====================== */

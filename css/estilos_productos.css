@@ -1,0 +1,354 @@
+/* =========================================================
+   SECCIÓN: BARRA DE BÚSQUEDA (CONTENEDOR PRINCIPAL)
+   ========================================================= */
+
+.seccion-buscador {
+    width: 100%;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================================================
+   SECCIÓN: CONTENEDOR INTERNO DE BÚSQUEDA (LAYOUT)
+   ========================================================= */
+
+.contenedor-buscador {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================================================
+   SECCIÓN: BARRA DE ENTRADA (INPUT + BOTÓN LIMPIAR)
+   ========================================================= */
+
+.barra-entrada {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* INPUT PRINCIPAL */
+.barra-entrada input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    outline: none;
+}
+
+/* =========================================================
+   SECCIÓN: ICONO / BOTÓN LIMPIAR (X)
+   ========================================================= */
+
+.boton-limpiar {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* =========================================================
+   SECCIÓN: BOTÓN DE BÚSQUEDA (PRINCIPAL)
+   ========================================================= */
+
+.boton-buscar {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    transition: background 0.2s;
+}
+
+.boton-buscar:hover {
+    background-color: #0056b3;
+}
+
+/* ICONO DENTRO DEL BOTÓN BUSCAR */
+.boton-buscar i {
+    font-size: 14px;
+}
+
+/* =========================================================
+   FIN SECCIÓN: BARRA DE BÚSQUEDA
+   ========================================================= */
+/* ============================= */
+/* PANEL LATERAL (FILTROS) */
+/* ============================= */
+.contenedor-principal {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.cabecera-lateral {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #242d38;
+}
+
+.boton-limpiar-texto {
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.panel-lateral {
+    width: 260px;
+    background: #161d27;
+    border-radius: 8px;
+    padding: 10px;
+    height: calc(100vh - 20px);
+    overflow-y: auto;     /* scroll interno */
+    scrollbar-gutter: stable;
+}
+
+
+/* ============================= */
+/* GRUPOS DEL FILTRO */
+/* ============================= */
+
+.grupo-filtro {
+    padding: 15px 10px;
+    border-bottom: 1px solid #242d38;
+}
+
+.grupo-filtro:last-child {
+    border-bottom: none;
+}
+
+.grupo-filtro h4 {
+    font-size: 12px;
+    color: #8eb3c7;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+/* ============================= */
+/* OPCIONES (CHECKBOXES) */
+/* ============================= */
+
+.opciones label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.opciones input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #007bff;
+}
+
+/* ============================= */
+/* FILTRO DE PRECIO */
+/* ============================= */
+
+.precio-inputs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.precio-inputs input {
+    width: 100%;
+    background: #0b111a;
+    border: 1px solid #333;
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* ============================= */
+/* BOTÓN APLICAR FILTROS */
+/* ============================= */
+
+.boton-aplicar {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #007bff;
+    color: #007bff;
+    padding: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ============================= */
+/* FIN DE SECCIÓN FILTROS */
+/* ============================= */
+
+
+/* ==================================================== */
+/*             INICIO DE SECCIÓN PRODUCTOS */
+/* ==================================================== */
+
+/*-------------- CONTENEDOR DERECHO--------------*/
+.contenedor-productos {
+    flex-grow: 1; 
+    flex-grow: 1;
+    padding: 20px;
+}
+
+
+/* ================================
+   GRILLA DE PRODUCTOS
+================================ */
+.grilla-articulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px; /* Espaciado entre tarjetas */
+    
+}
+
+
+/* ================================
+   TARJETA (CARD)
+================================ */
+.tarjeta {
+    padding: 0;
+    overflow: hidden;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+}
+
+
+/* ================================
+   PARTE SUPERIOR DE LA TARJETA
+   (IMAGEN + ELEMENTOS VISUALES)
+================================ */
+.tarjeta-superior {
+    position: relative;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.producto-img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ================================
+   METADATOS (MARCA / PAÍS)
+================================ */
+.meta-datos {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: bold;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+
+/* ================================
+   INFORMACIÓN DEL PRODUCTO
+================================ */
+.producto-nombre {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+    height: 40px; 
+    overflow: hidden;
+}
+
+.producto-codigo {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+
+/* ================================
+   PARTE INFERIOR (PRECIO + BOTÓN)
+================================ */
+.tarjeta-inferior {
+    margin-top: auto; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.producto-precio {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.btn-detalles {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.btn-detalles:hover {
+    background: #0056b3; 
+}
+/* ==================================================== */
+/*             FIN  DE SECCIÓN PRODUCTOS */
+/* ==================================================== */
+/* =========================================================
+   ESTADO: PRODUCTO AGOTADO (agregado para CRUD admin)
+   ========================================================= */
+.tarjeta-agotada {
+    opacity: 0.55;
+    filter: grayscale(0.4);
+}
+
+.tarjeta-superior {
+    position: relative;
+}
+
+.etiqueta-agotado {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+}
+
+.btn-detalles:disabled {
+    background: #999 !important;
+    cursor: not-allowed !important;
+    opacity: 0.7;
+}

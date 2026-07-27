@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Carrito</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/carrito.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+                    <a href="nosotros.html" class="item-menu">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+
+                    <a href="login.html" class="item-menu item-admin" title="Acceso Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina-carrito">
+
+        <div class="titulo-carrito">
+            <h1>Tu Carrito de Compras</h1>
+            <p>Vista Detallada</p>
+        </div>
+
+        <div class="layout-carrito">
+
+            <div class="columna-productos">
+
+                <div class="encabezado-tabla">
+                    <span>Nombre del Producto</span>
+                    <span>Cantidad</span>
+                    <span>Precio Unitario</span>
+                    <span>Subtotal</span>
+                </div>
+
+                <!-- ===== BANNER FIESTAS PATRIAS ===== -->
+                <div class="banner-fiestas-patrias" id="banner-fiestas-patrias">
+                    <div class="banner-fp-icono">🇵🇪</div>
+                    <div class="banner-fp-texto">
+                        <h4>¡Ofertas por Fiestas Patrias!</h4>
+                        <p>15% de descuento automático en tu compra por el aniversario del Perú. Válido del 15 al 31 de julio.</p>
+                    </div>
+                    <div class="banner-fp-badge">-15%</div>
+                </div>
+                <!-- ===== FIN BANNER ===== -->
+
+                <div id="lista-productos"></div>
+
+            </div>
+
+            <div class="columna-resumen">
+                <div class="panel-resumen">
+                    <h3>Resumen de Compra</h3>
+
+                    <div class="fila-resumen">
+                        <span class="label">Subtotal</span>
+                        <span class="valor" id="subtotal-resumen">S/ 0.00</span>
+                    </div>
+
+                    <div class="fila-resumen">
+                        <span class="label">Envío</span>
+                        <span class="valor">Calculado al checkout</span>
+                    </div>
+
+                    <!-- ===== DESCUENTO 1: CUPÓN MANUAL ===== -->
+                    <div class="seccion-descuento">
+                        <label>Código de descuento</label>
+                        <div class="input-descuento-grupo">
+                            <input type="text" class="input-descuento" id="input-codigo" placeholder="Ej: TECH100">
+                            <button class="btn-aplicar-descuento" onclick="aplicarDescuento()">Aplicar</button>
+                        </div>
+                        <p id="mensaje-descuento"></p>
+                    </div>
+
+                    <!-- ===== DESCUENTO 2: MÉTODO DE PAGO (Yape/Plin) ===== -->
+                    <div class="seccion-descuento">
+                        <label>Método de pago</label>
+                        <select id="select-metodo-pago" class="input-descuento">
+                            <option value="tarjeta">Tarjeta de crédito/débito</option>
+                            <option value="yape_plin">Yape / Plin (5% dscto. adicional)</option>
+                        </select>
+                        <p id="mensaje-metodo-pago" class="nota-descuento-info"></p>
+                    </div>
+
+                    <!-- ===== DESCUENTO 3: FIESTAS PATRIAS (automático) ===== -->
+                    <div class="fila-resumen" id="fila-fiestas-patrias" style="display: none;">
+                        <span class="label">🇵🇪 Fiestas Patrias<br><small>Descuento de temporada (15%)</small></span>
+                        <span class="descuento" id="valor-fiestas-patrias">-S/ 0.00</span>
+                    </div>
+
+                    <!-- ===== DESCUENTO 4: POR VOLUMEN DE COMPRA (automático) ===== -->
+                    <div class="fila-resumen" id="fila-volumen" style="display: none;">
+                        <span class="label">Descuento por volumen<br><small id="label-volumen"></small></span>
+                        <span class="descuento" id="valor-volumen">-S/ 0.00</span>
+                    </div>
+
+                    <!-- ===== DESCUENTO POR MÉTODO DE PAGO (fila resultado) ===== -->
+                    <div class="fila-resumen" id="fila-metodo-pago" style="display: none;">
+                        <span class="label">Dscto. Yape/Plin<br><small>5% adicional</small></span>
+                        <span class="descuento" id="valor-metodo-pago">-S/ 0.00</span>
+                    </div>
+
+                    <div class="fila-resumen" id="fila-descuento" style="display: none;">
+                        <span class="label">Cupón Aplicado<br><small id="label-codigo-aplicado"></small></span>
+                        <span class="descuento" id="valor-descuento">-S/ 0.00</span>
+                    </div>
+
+                    <hr class="separador-total">
+
+                    <div class="fila-total">
+                        <span class="label-total">Total:</span>
+                        <span class="valor-total" id="total-resumen">S/ 0.00</span>
+                    </div>
+
+                    <button class="btn-pagar">
+                        Proceder al Pago &nbsp;<i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-seguir" onclick="window.location.href='productos.html'">
+                        Seguir Comprando
+                    </button>
+
+                    <p class="nota-igv">*Precios incluyen I.G.V.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="#">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+<script src="js/productos_datos.js"></script>
+<script src="js/script_carrito.js"></script>
+<script src="js/script_producto.js"></script>
+<script src="js/script_detalles.js"></script>
+</body>
+</html>

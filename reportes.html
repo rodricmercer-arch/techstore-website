@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Reportes</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <button class="btn-cerrar-sesion" id="btn-cerrar-sesion">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Cerrar sesión</span>
+    </button>
+
+    <header>
+        <nav class="barra-navegacion">
+            <div class="contenedor">
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.png" alt="TechStore Logo">
+                </a>
+                <div class="menu">
+                    <a href="index.html" class="item-menu">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="productos.html" class="item-menu">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Productos</span>
+                    </a>
+                    <a href="servicios.html" class="item-menu">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Servicios</span>
+                    </a>
+                    <a href="nosotros.html" class="item-menu">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Nosotros</span>
+                    </a>
+                    <a href="carrito.html" class="item-menu">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito (<span id="contador-nav">0</span>)</span>
+                    </a>
+                    <a href="contacto.html" class="item-menu">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contacto</span>
+                    </a>
+                    <a href="admin.html" class="item-menu item-admin activo" title="Panel Administrador">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="admin-hero">
+        <div class="contenedor">
+            <h1>Reportes y Estadísticas</h1>
+            <p>Resumen del desempeño comercial de TechStore Perú</p>
+        </div>
+    </section>
+
+    <main class="admin-contenido">
+
+        <a href="admin.html" class="volver-inicio" style="display:inline-flex; align-items:center; gap:6px; margin-bottom:24px;">
+            <i class="fa-solid fa-arrow-left"></i> Volver al panel admin
+        </a>
+
+        <!-- ====== TARJETAS DE MÉTRICAS RÁPIDAS ====== -->
+        <div class="reportes-grid">
+            <div class="tarjeta-metrica">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <div>
+                    <div class="valor-metrica">S/ 184,350</div>
+                    <div class="label-metrica">Ganancia total (últimos 6 meses)</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-metrica">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <div>
+                    <div class="valor-metrica">1,246</div>
+                    <div class="label-metrica">Unidades vendidas</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-metrica">
+                <i class="fa-solid fa-medal"></i>
+                <div>
+                    <div class="valor-metrica" id="producto-top">—</div>
+                    <div class="label-metrica">Producto más rentable</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-metrica">
+                <i class="fa-solid fa-chart-line"></i>
+                <div>
+                    <div class="valor-metrica">+18.4%</div>
+                    <div class="label-metrica">Crecimiento respecto al mes anterior</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== GRÁFICOS ====== -->
+        <div class="reportes-charts">
+            <div class="chart-caja">
+                <h3>Productos que más ganancia generan</h3>
+                <p>Ganancia neta estimada por producto (últimos 6 meses, en soles)</p>
+                <canvas id="grafico-barras"></canvas>
+            </div>
+
+            <div class="chart-caja">
+                <h3>Ventas por categoría de componente</h3>
+                <p>Distribución porcentual de unidades vendidas según categoría</p>
+                <canvas id="grafico-circular"></canvas>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">
+
+            <!-- Logo -->
+            <div class="footer-logo-col">
+                <img src="assets/img/imagenes/Techstore.png" alt="Logo TechStore" class="footer-logo">
+            </div>
+
+            <div class="footer-col">
+                <h4>ENLACES</h4>
+                <ul>
+                    <li><a href="nosotros.html">¿Quiénes somos?</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACTO</h4>
+                <ul>
+                    <li><a href="mailto:ventas@techstore.pe">ventas@techstore.pe</a></li>
+                    <li><a href="tel:+51987654321">+51 987 654 321</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>SÍGUENOS EN</h4>
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/techstoreperu" target="_blank" rel="noopener"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M15 8.5h-1.5A1.5 1.5 0 0 0 12 10v1.5H15l-.5 3H12V21H9v-6.5H7v-3h2V10a4 4 0 0 1 4-4h2z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Techstore" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/techstore_peru/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>EMPRESAS ALIADAS</h4>
+                <ul>
+                    <li><a href="https://www.nexsysla.com/pe/" target="_blank" rel="noopener">Nexsys Perú</a></li>
+                    <li><a href="https://www.importadorauniversal.pe/" target="_blank" rel="noopener">Importadora
+                            Universal</a></li>
+                    <li><a href="https://jpsystems.pe/" target="_blank" rel="noopener">JPSYSTEMS</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-razonsocial">
+            <span>Razón Social: <strong>TECHSTORE PERÚ S.A.C.</strong> | RUC: 20XXXXXXXXX</span>
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>© 2025 TechStore. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="js/script_carrito.js"></script>
+    <script src="js/script_reportes.js"></script>
+</body>
+
+</html>
